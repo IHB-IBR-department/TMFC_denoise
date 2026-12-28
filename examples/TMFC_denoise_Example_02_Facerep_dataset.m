@@ -8,9 +8,10 @@ clear
 
 %% Directory containing the facerep data
 %--------------------------------------------------------------------------
-data_path = fileparts(mfilename('fullpath'));
-if isempty(data_path), data_path = pwd; end
-data_path = fullfile(data_path,'facerep');
+work_dir = uigetdir(pwd,'Select a working directory');
+if isequal(work_dir,0), return; end
+prepare_facerep_dataset(work_dir);
+data_path = fullfile(work_dir,'facerep');
 
 %% Select SPM.mat files
 %--------------------------------------------------------------------------
@@ -22,7 +23,7 @@ for iSub = 1:nSub
 end
 
 % Option 2 - GUI:
-% Select the sub-01 folder and the SPM.mat file inside the GLM subfolder
+% Select the sub-01 folder and the SPM.mat file inside the GLM_categorical subfolder
 % [SPM_paths,subject_paths] = tmfc_select_subjects_GUI(0);
 
 %% Define denoising options
@@ -49,6 +50,8 @@ options.parallel = 0;               % Parallel computations: 1 = enabled, 0 = di
 % Option 2 - GUI:
 % options = tmfc_denoise_options_GUI;
 
+options.space = 'MNI';              % Functional images are in MNI space
+
 %% Select structural T1 images in native space
 %--------------------------------------------------------------------------
 % Option 1 - Command line:
@@ -66,18 +69,20 @@ end
 %% Select realigned and unsmoothed functional images in MNI space
 %--------------------------------------------------------------------------
 % Option 1 - Command line:
-func_subfolder = 'RawEPI';
 for iSub = 1:length(SPM_paths)
-    func_files = spm_select('ExtList', fullfile(data_path,['sub-' sprintf('%02d', iSub)],func_subfolder), '^wars.*\.img$');
-    for jScan = 1:length(func_files)
-        func_paths(iSub).fname{jScan,1} = fullfile(data_path,['sub-' sprintf('%02d', iSub)], ...
-            func_subfolder,deblank(func_files(jScan,:)));  % Paths to functional images
+    SPM = load(SPM_paths{iSub}).SPM;
+    for jScan = 1:numel(SPM.xY.VY)
+        [folder,name,ext] = fileparts(SPM.xY.VY(jScan).fname);
+        assert(startsWith(name,'swars'),'Unexpected functional image prefix: %s',name);
+        func_paths(iSub).fname{jScan,1} = fullfile(folder,[name(2:end) ext]);
+        assert(isfile(func_paths(iSub).fname{jScan,1}),'Missing unsmoothed functional image: %s',func_paths(iSub).fname{jScan,1});
     end
 end
+clear SPM
 
 % Option 2 - GUI:
 % Select the 'RawEPI' folder and apply the '^wars*.img' text filter
-% func_paths = tmfc_select_func_GUI(SPM_paths,subject_paths);
+% func_paths = tmfc_select_func_GUI(SPM_paths,subject_paths,options.space);
 
 %% Create TMFC_denoise subfolders
 %--------------------------------------------------------------------------
@@ -134,6 +139,7 @@ options.CSFmask.prob = 0.95;  % Default: 0.99
 options.GMmask.dilate = 1;    % Default: 2
 options.WMmask.erode = 2;     % Default: 3
 options.CSFmask.erode = 2;
+options.reuse_existing_masks = 1; % Reuse previously created masks
 
 % Option 2 - GUI:
 % [options.GMmask.prob, options.WMmask.prob, options.CSFmask.prob, ...
@@ -144,7 +150,7 @@ options.CSFmask.erode = 2;
 % and previously created masks when available.
 masks = [];
 if sum(options.aCompCor)~=0 || ~strcmpi(options.WM_CSF,'none') || ~strcmpi(options.GSR,'none')  || options.DVARS == 1
-    masks = tmfc_create_masks(SPM_paths,anat_paths,func_paths,options);
+    masks = tmfc_create_masks(SPM_paths,subject_paths,anat_paths,func_paths,options,'auto');
 end
 
 %% Calculate physiological regressors

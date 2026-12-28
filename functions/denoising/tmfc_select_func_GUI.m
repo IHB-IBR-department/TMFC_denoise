@@ -1,24 +1,25 @@
-function [func_paths] = tmfc_select_func_GUI(SPM_paths,subject_paths)
+function [func_paths] = tmfc_select_func_GUI(SPM_paths,subject_paths,space)
 
 % =======[ Task-Modulated Functional Connectivity Denoise Toolbox ]========
 %
-% Opens a GUI to select unsmoothed, normalized, realigned functional images.
+% Opens a GUI to select realigned, unsmoothed functional images.
+% In native space, functional images must be coregistered to the structural image.
 % 
 % First, select the parent folder that contains the subject folders
 % with FUNC subfolders. This may differ from the parent folder
-% that contains the subject folders with STAT subfolders, which is 
+% that contains the subject folders with GLM (STAT) subfolders, which is 
 % selected by default.
 %
 % Then select the FUNC subfolder for the first subject and apply text
-% filter (e.g., *war*.nii, *wr*.nii, or *preproc*.nii) to match all
-% unsmoothed, normalized, realigned functional images.
+% filter (e.g., war*.nii, wr*.nii, or *preproc*.nii) to match all
+% realigned, unsmoothed functional images in the selected analysis space.
 % Compressed functional images (*.nii.gz) are not supported. Decompress
 % them to *.nii before selection.
 %
 % NOTE: You can also try applying the text filter without changing folders.
 %
 %  • If you do NOT select a new parent folder (FUNC root), the toolbox will
-%    use the same parent directory as the STAT folder (SPM.mat).
+%    use the same parent directory as the GLM (STAT) folder (with SPM.mat).
 %
 %  • If you do NOT select a FUNC subfolder for the first subject, the toolbox
 %    will attempt to use the same relative structure as in SPM.xY.VY paths.
@@ -41,12 +42,12 @@ function [func_paths] = tmfc_select_func_GUI(SPM_paths,subject_paths)
 %    │  │  ├─ *T1*.nii  
 %    │  │  └─ *T1*.nii derivatives
 %    │  ├─ func/  <---------------------------- [Select the FUNC subfolder for the first subject] (1)
-%    │  │  ├─ sess-01/
+%    │  │  ├─ run-01/
 %    │  │  │  ├─ Unprocessed functional files (*.nii)
 %    │  │  │  └─ Preprocessed functional files:
 %    │  │  │     • smoothed + normalized + realigned (e.g., swar*.nii)
 %    │  │  │     • unsmoothed + normalized + realigned (e.g., war*.nii) <---- [Apply text filter] (2)
-%    │  │  └─ sess-02/ ... 
+%    │  │  └─ run-02/ ... 
 %    │  └─ stat/                # first-level models (one folder per GLM)
 %    │     ├─ GLM-01/
 %    │     │  ├─ SPM.mat  <---------------------------------------------- [Selected SPM.mat file]
@@ -57,7 +58,7 @@ function [func_paths] = tmfc_select_func_GUI(SPM_paths,subject_paths)
 %
 %
 % --------------EXAMPLE #2 (BIDS-like folder structure)--------------------
-% "project/derivatives/firstlevel-spm" parent folder with STAT subfolders
+% "project/derivatives/firstlevel-spm" parent folder with GLM subfolders
 % needs to be changed to "project/derivatives/fmriprep" — parent folder
 % with FUNC subfolders
 %
@@ -80,7 +81,7 @@ function [func_paths] = tmfc_select_func_GUI(SPM_paths,subject_paths)
 %     │   │   │           • unsmoothed + normalized + realigned <----- [Apply text filter] (2)
 %     │   │   └── ses-02/ ...
 %     │   └── sub-02/ ...
-%     └── firstlevel-spm/ <------------- [Parent folder with FUNC subfolders (BY DEFAULT)] (Needs to be changed!)
+%     └── firstlevel-spm/ <------------- [Default GLM parent folder] (Needs to be changed!)
 %         ├── sub-01/     <------------------------------------- [Selected subject folder]                       
 %         │   ├── GLM-01/
 %         │   │   ├── SPM.mat        <---------------------------- [Selected SPM.mat file]
@@ -91,12 +92,12 @@ function [func_paths] = tmfc_select_func_GUI(SPM_paths,subject_paths)
 %
 %
 % --------------EXAMPLE #3 (Other non-BIDS folder structure)---------------
-% "project/firstlevel-spm" parent folder with FUNC subfolders needs to be
+% "project/firstlevel-spm" parent folder with GLM (STAT) subfolders needs to be
 % changed to "project/nifti" — parent folder with FUNC subfolders
 %
 % project/
 % ├─ rawdata/   # DICOM
-% ├─ nifti/ <---------------- [Select parent folder (contains sub-*/ses-*/func)] (1)
+% ├─ nifti/ <---------------- [Select parent folder (contains sub-*/func)] (1)
 % │  ├─ sub-01/                                         
 % │  │  ├─ anat/             
 % │  │  │  ├─ *T1*.nii 
@@ -109,7 +110,7 @@ function [func_paths] = tmfc_select_func_GUI(SPM_paths,subject_paths)
 % │  │     │     • unsmoothed + normalized + realigned <---- [Apply text filter] (3)
 % │  │     └─ sess-02/ ... 
 % │  └─ sub-02/ ...   
-% └─ firstlevel-spm/ <-------- [Parent folder with FUNC subfolders (BY DEFAULT)] (Needs to be changed!)
+% └─ firstlevel-spm/ <-------- [Default GLM parent folder] (Needs to be changed!)
 %    ├─ sub-01/   <----------------------------------- [Selected subject folder]  
 %    │  ├─ GLM-01/
 %    │  │  ├─ SPM.mat  <-------------------------------- [Selected SPM.mat file]
@@ -118,7 +119,7 @@ function [func_paths] = tmfc_select_func_GUI(SPM_paths,subject_paths)
 %    └─ sub-02/ ...
 %
 % =========================================================================
-% Copyright (C) 2025 Ruslan Masharipov
+% Copyright (C) 2026 Ruslan Masharipov
 % License: GPL-3.0-or-later
 % Contact: masharipov@ihb.spb.ru
 
@@ -157,6 +158,11 @@ SF_MW = figure('Name','Select unsmoothed functional images','NumberTitle','off',
     'MenuBar','none','ToolBar','none','Color','w','CloseRequestFcn',@SF_MW_exit);
 
 SF_S1_str = {'Functional images must be realigned, normalized and unsmoothed.'};
+file_filter = '^war*.nii';
+if nargin >= 3 && strcmpi(space,'Native')
+    SF_S1_str = {'Select realigned, unsmoothed native images coregistered to the subject''s T1.'};
+    file_filter = '^r*.nii';
+end
 uicontrol(SF_MW,'Style','text','String',SF_S1_str,'Units','normalized', ...
     'Position',[0.03 0.92 0.95 0.05],'FontUnits','normalized','FontSize',0.48, ...
     'HorizontalAlignment','left','BackgroundColor','w');
@@ -203,7 +209,7 @@ SF_MW_B1 = uicontrol(SF_MW,'Style','pushbutton','String','Apply text filter uniq
     'Callback',@apply_filter);
 
 % Edit: Text filter
-SF_MW_B1_E = uicontrol(SF_MW,'Style','edit','String','^war*.nii', ...
+SF_MW_B1_E = uicontrol(SF_MW,'Style','edit','String',file_filter, ...
     'Units','normalized','Position',[0.45 0.64 0.525 0.080], ...
     'FontUnits','normalized','FontSize',0.32,'BackgroundColor','w');
 
@@ -1048,7 +1054,7 @@ function open_help(~,~)
         '   with FUNC subfolders (if necessary).'
         ''
         '   Then select the FUNC subfolder for the first subject and apply text'
-        '   filter (e.g., *war*.nii, *wr*.nii, or *preproc*.nii) to match all fMRI images.'
+        '   filter (e.g., war*.nii, wr*.nii, or *preproc*.nii) to match all fMRI images.'
         ''
         '   Supported: *.nii (3D/4D), *.img/*.hdr (3D).'
         '   NOT supported: compressed functional *.nii.gz. Decompress to *.nii first.' 
@@ -1056,7 +1062,7 @@ function open_help(~,~)
         '   NOTE: You can also try applying the text filter without changing folders.'
         ''
         '   • If you do NOT select a new parent folder (FUNC root), the toolbox will'
-        '     use the same parent directory as the STAT folder (SPM.mat).'
+        '     use the same parent directory as the GLM (STAT) folder (with SPM.mat).'
         ''
         '   • If you do NOT select a FUNC subfolder for the first subject, the toolbox'
         '     will attempt to use the same relative structure as in SPM.xY.VY paths.'
@@ -1092,12 +1098,12 @@ function open_help(~,~)
         '      │  │  ├─ *T1*.nii'
         '      │  │  └─ *T1*.nii derivatives'
         '      │  ├─ func/  <--------------------- [Select the FUNC subfolder for the first subject] (1)'
-        '      │  │  ├─ sess-01/'
+        '      │  │  ├─ run-01/'
         '      │  │  │  ├─ Unprocessed functional files (*.nii)'
         '      │  │  │  └─ Preprocessed functional files:'
         '      │  │  │       ◦ smoothed + norm. + real. (e.g., swar*.nii)'
         '      │  │  │       ◦ unsmoothed + norm. + real. (e.g., war*.nii) <---- [Apply text filter] (2)' 
-        '      │  │  └─ sess-02/ ...'
+        '      │  │  └─ run-02/ ...'
         '      │  └─ stat/              # first-level models (one folder per GLM)'
         '      │     ├─ GLM-01/'
         '      │     │  ├─ SPM.mat  <--------------------------------------- [Selected SPM.mat file]'
@@ -1110,7 +1116,7 @@ function open_help(~,~)
         ''
         '   ================ EXAMPLE #2 (BIDS-like folder structure) ================='
         ''
-        '   "project/derivatives/firstlevel-spm" parent folder with STAT subfolders needs to be'
+        '   "project/derivatives/firstlevel-spm" parent folder with GLM subfolders needs to be'
         '   changed to "project/derivatives/fmriprep" — parent folder with FUNC subfolders.'
         ''
         '   project/'
@@ -1131,7 +1137,7 @@ function open_help(~,~)
         '       │   │   │           ◦ unsmoothed + normalized + realigned <---- [Apply text filter] (2)'
         '       │   │   └── ses-02/ ...'
         '       │   └── sub-02/ ...'
-        '       └── firstlevel-spm/  <---- [Parent folder with FUNC (BY DEFAULT)](Needs to be changed!)'
+        '       └── firstlevel-spm/  <---- [Default GLM parent folder] (Needs to be changed!)'
         '           ├── sub-01/     <------------------------------------ [Selected subject folder]'
         '           │   ├── GLM-01/'
         '           │   │   ├── SPM.mat        <--------------------------- [Selected SPM.mat file]'
@@ -1144,12 +1150,12 @@ function open_help(~,~)
         ''
         '   ================ EXAMPLE #3 (Other non-BIDS folder structure) ================'
         ''
-        '   "project/firstlevel-spm" parent folder with STAT subfolders needs'
+        '   "project/firstlevel-spm" parent folder with GLM (STAT) subfolders needs'
         '   to be changed to "project/nifti"  — parent folder with FUNC subfolders.'
         ''
         '   project/'
         '   ├─ rawdata/ # DICOM'
-        '   ├─ nifti/   <-------------- [Select parent folder (contains sub-*/ses-*/func)]  (1)'
+        '   ├─ nifti/   <-------------- [Select parent folder (contains sub-*/func)]  (1)'
         '   │  ├─ sub-01/'
         '   │  │  ├─ anat/'
         '   │  │  │  ├─ *T1*.nii  '
@@ -1162,7 +1168,7 @@ function open_help(~,~)
         '   │  │     │     ◦ unsmoothed + normalized + realigned <---- [Apply text filter] (3)'
         '   │  │     └─ sess-02/ ...'
         '   │  └─ sub-02/ ...'
-        '   └─ firstlevel-spm/  <-- [Parent folder with FUNC subfolders (BY DEFAULT)](Needs to be changed!)'
+        '   └─ firstlevel-spm/  <-- [Default GLM parent folder] (Needs to be changed!)'
         '      ├─ sub-01/   <----------------------------------- [Selected subject folder]'
         '      │  ├─ GLM-01/'
         '      │  │  ├─ SPM.mat    <------------------------------ [Selected SPM.mat file]'

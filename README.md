@@ -106,5 +106,20 @@ For details, see the [documentation](https://tmfc-denoise.readthedocs.io).
      FD-DVARS metrics, and nuisance-regressor summaries. Reports can be used
      to facilitate reporting of denoising procedures in scientific manuscripts.
 
+- (13) Supports denoising in **individual (native) space**. Tissue masks are generated in the spatial geometry of each subject's functional images. Existing SPM deformation fields can be reused.
+
+- (14) Supports **parallel computations** with configurable numbers of workers and memory limits.
+
 **Note**: 
 **Beta scrubbing** for beta-series correlation (BSC) analyses is available through the TMFC toolbox. During beta-series estimation, trials associated with excessive head motion can be excluded using a user-defined FD threshold.
+
+## Usage examples
+
+Two command-line examples are provided:
+
+- [Example 1: Auditory dataset (block design)](examples/TMFC_denoise_Example_01_Auditory_dataset.m)
+- [Example 2: Face repetition dataset (event-related design)](examples/TMFC_denoise_Example_02_Facerep_dataset.m)
+
+Both examples automatically download the corresponding dataset from the SPM website, perform spatial preprocessing, specify and estimate the original GLM, and run TMFC_denoise.
+
+Users can select a working directory outside the toolbox installation folder. Previously downloaded data and completed preprocessing steps are reused when available.

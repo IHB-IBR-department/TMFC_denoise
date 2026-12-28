@@ -1,0 +1,17 @@
+ .tmfc-home { --tmfc-accent:#D95319; --tmfc-link:#1990AA; }
+.tmfc-home .tmfc-hero {text-align:center;padding:1.5rem 0 1rem;}
+.tmfc-home .tmfc-logo {width:min(100%,420px);background:#fff;border-radius:8px;padding:.5rem;}
+.tmfc-home .tmfc-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 2rem;}
+.tmfc-home h2 {margin-top:1.8rem;}
+.tmfc-home h3 {font-size:1rem;margin:.35rem 0;}
+.tmfc-home p {margin:.4rem 0;}
+.tmfc-home .tmfc-feature svg {color:var(--tmfc-accent);}
+.tmfc-home .tmfc-card,.tmfc-home .tmfc-paper {display:block;border:1px solid currentColor;border-radius:8px;padding:1rem;color:inherit;text-decoration:none;}
+.tmfc-home a.tmfc-card:hover {border-color:var(--tmfc-link);text-decoration:none;}
+.tmfc-home .tmfc-card img {width:100%;max-width:220px;background:#fff;border-radius:4px;padding:.25rem;}
+.tmfc-home .tmfc-card h3 span {float:right;color:var(--tmfc-link);}
+.tmfc-home .tmfc-actions {display:flex;justify-content:center;gap:.7rem;margin:1rem 0;}
+.tmfc-home .tmfc-actions a {border:1px solid var(--tmfc-accent);border-radius:6px;padding:.5rem 1rem;text-decoration:none;}
+.tmfc-home .tmfc-actions .tmfc-primary {background:var(--tmfc-accent);color:white;}
+.tmfc-home .tmfc-meta {font-size:.85rem;opacity:.8;}
+@media(max-width:600px){.tmfc-home .tmfc-grid{grid-template-columns:1fr;}}

@@ -1,0 +1,23 @@
+.tm-home .tm-hero {text-align:center;padding:20px 0 12px;border-bottom:1px solid var(--tm-rule)}
+.tm-home .tm-logo {margin:0 auto 18px;width: min(360px,92%)}
+.tm-home h2 {margin:32px 0 17px;font-size:1.45em;font-weight:650;line-height:1.25;letter-spacing:-.025em}
+.tm-home .tm-hero h2 {margin:0 auto 12px;font-size:clamp(1.55em,3.8cqw,2.05em);max-width:30em;text-wrap:balance}
+.tm-home .tm-hero>p {max-width:56ch;margin-inline:auto;text-wrap:balance}
+.tm-home .tm-actions {display:flex;gap:12px;justify-content:center;margin:21px auto 13px}
+.tm-home .tm-actions a {display:inline-flex;align-items:center;gap:14px;color:var(--tm-ink);padding:9px 19px;border:1px solid var(--tm-rule);border-radius:7px;font-weight:600;font-size:.94em}
+.tm-home .tm-actions a:first-child {background:#be4413;color:white;border-color:transparent}
+.tm-home .tm-actions a:hover {text-decoration:none;box-shadow:0 0 0 2px var(--tm-blue)}
+.tm-home .tm-hero .tm-version {font-size:.84em;letter-spacing:.02em}
+.tm-home .tm-hero .tm-more {margin:7px auto 10px;max-width:66ch}
+.tm-home .tm-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tm-home a.tm-card {position:relative;color:var(--tm-ink);border:1px solid var(--tm-rule);border-radius:10px;padding:19px 21px 20px;display:block;text-decoration:none;transition:border-color .15s,background-color .15s}
+.tm-home a.tm-card:hover,.tm-home a.tm-card:focus-visible {border-color:var(--tm-blue);background:var(--tm-surface)}
+.tm-home a.tm-card::after {content:"→";position:absolute;top:15px;right:18px;color:var(--tm-link);font-size:1.25em}
+.tm-home a.tm-card img {width:48px;height:36px;background:none;margin:0 0 12px}
+.tm-home h3 {font-size:1.065em;line-height:1.34;font-weight:650;letter-spacing:-.018em;margin:0 0 6px}
+.tm-home .tm-card p {font-size:.94em;line-height:1.48}
+.tm-home .tm-docs a.tm-card {padding:16px 38px 16px 18px;background:var(--tm-surface);border-color:transparent}
+.tm-home .tm-docs a.tm-card:hover {border-color:var(--tm-blue)}
+.tm-home .tm-docs h3 {color:var(--tm-link);font-size:1em}
+.tm-home .tm-projects {margin-bottom:28px}
+@container(max-width:555px){.tm-home .tm-grid {grid-template-columns:1fr}.tm-home .tm-hero {padding-top:6px}}

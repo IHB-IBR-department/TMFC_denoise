@@ -13,7 +13,7 @@ The ``FD.mat`` file contains FD time series for each session, session-wise mean 
 
 .. list-table:: FD.mat file
    :header-rows: 1
-   :widths: 30 70
+   :widths: 35 65
 
    * - **Field**
      - **Description**
@@ -71,7 +71,7 @@ Pressing the :menuselection:`Save` button stores individual subject FD data and 
 
 .. list-table:: Group_FD.mat file
    :header-rows: 1
-   :widths: 30 70
+   :widths: 35 65
 
    * - **Field**
      - **Description**
@@ -111,6 +111,3 @@ Pressing the :menuselection:`Save` button stores individual subject FD data and 
      - Number of subjects with >95% of scans above the selected FD threshold.
    * - sd_flagged
      - SD number of flagged time points across subjects.
-
-
-

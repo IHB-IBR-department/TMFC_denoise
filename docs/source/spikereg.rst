@@ -10,7 +10,7 @@ It is called automatically by the main function TMFC_denoise if the user has sel
 Outputs are saved in the ``TMFC_denoise`` subfolder within each subject’s first-level GLM directory, 
 with filenames of the form ``SpikeReg_[FDthr_0.50mm].mat``, where ``FDthr`` denotes the selected FD threshold. 
 
-**Note:** Adding spike regressors can introduce negative FD-DVARS correlations. 
-Future work should be devoted to understanding this cautionary behavior.
+.. warning::
 
-
+   Adding spike regressors can introduce negative FD-DVARS correlations.
+   Future work should be devoted to understanding this cautionary behavior.

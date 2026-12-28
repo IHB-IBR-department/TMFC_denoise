@@ -7,7 +7,7 @@ function [anat_paths] =  tmfc_select_anat_GUI(subject_paths)
 %
 % First, select the parent folder that contains the subject folders
 % with ANAT subfolders. This may differ from the parent folder
-% that contains the subject folders with STAT subfolders, which is 
+% that contains the subject folders with GLM (STAT) subfolders, which is 
 % selected by default.
 % 
 % Then select the ANAT subfolder for the first subject and apply text
@@ -30,12 +30,12 @@ function [anat_paths] =  tmfc_select_anat_GUI(subject_paths)
 %    │  │  ├─ *T1*.nii  <------------------------------ [Apply text filter] (2)
 %    │  │  └─ *T1*.nii derivatives (tissue seg., bias-corrected T1, etc.)
 %    │  ├─ func/
-%    │  │  ├─ sess-01/
+%    │  │  ├─ run-01/
 %    │  │  │  ├─ Unprocessed functional files (*.nii)
 %    │  │  │  └─ Preprocessed functional files:
 %    │  │  │     ● smoothed + normalized + realigned (swar*.nii or swr*.nii)
 %    │  │  │     ● unsmoothed + normalized + realigned (war*.nii or wr*.nii) 
-%    │  │  └─ sess-02/ ... 
+%    │  │  └─ run-02/ ... 
 %    │  └─ stat/                # first-level models (one folder per GLM)
 %    │     ├─ GLM-01/
 %    │     │  ├─ SPM.mat  <---------------------- [Selected SPM.mat file]
@@ -46,10 +46,10 @@ function [anat_paths] =  tmfc_select_anat_GUI(subject_paths)
 %
 %
 % --------------EXAMPLE #2 (BIDS-like folder structure)--------------------
-% "project/derivatives/firstlevel-spm" parent folder with STAT subfolders
+% "project/derivatives/firstlevel-spm" parent folder with GLM subfolders
 % needs to be changed to "project" — parent folder with ANAT subfolders
 %
-% project/  <----------------- [Select parent folder (contains sub-*/anat)] (1)
+% project/  <----------------- [Select parent folder (contains sub-*/ses-*/anat)] (1)
 % ├── sub-01/
 % │   ├── ses-01/                
 % │   │   ├── anat/  <--- [Select the ANAT subfolder for the first subject] (2)
@@ -68,7 +68,7 @@ function [anat_paths] =  tmfc_select_anat_GUI(subject_paths)
 %     │   │   │           ● unsmoothed + normalized + realigned
 %     │   │   └── ses-02/ ...
 %     │   └── sub-02/ ...
-%     └── firstlevel-spm/ <---------- [Parent folder with ANAT subfolders (BY DEFAULT)] (Needs to be changed!)
+%     └── firstlevel-spm/ <---------- [Default GLM parent folder] (Needs to be changed!)
 %         ├── sub-01/     <---------- [Selected subject folder]                       
 %         │   ├── GLM-01/
 %         │   │   ├── SPM.mat        <----------- [Selected SPM.mat file]
@@ -79,7 +79,7 @@ function [anat_paths] =  tmfc_select_anat_GUI(subject_paths)
 %
 %
 % --------------EXAMPLE #3 (Other non-BIDS folder structure)---------------
-% "project/firstlevel-spm" parent folder with STAT subfolders needs to be
+% "project/firstlevel-spm" parent folder with GLM subfolders needs to be
 % changed to "project/nifti" — parent folder with ANAT subfolders
 %
 % project/
@@ -97,7 +97,7 @@ function [anat_paths] =  tmfc_select_anat_GUI(subject_paths)
 % │  │     │     ● unsmoothed + normalized + realigned 
 % │  │     └─ sess-02/ ... 
 % │  └─ sub-02/ ...   
-% └─ firstlevel-spm/ <---- [Parent folder with ANAT subfolders (BY DEFAULT)] (Needs to be changed!)
+% └─ firstlevel-spm/ <---- [Default GLM parent folder] (Needs to be changed!)
 %    ├─ sub-01/   <-------------------------- [Selected subject folder]  
 %    │  ├─ GLM-01/
 %    │  │  ├─ SPM.mat  <----------------------- [Selected SPM.mat file]
@@ -107,7 +107,7 @@ function [anat_paths] =  tmfc_select_anat_GUI(subject_paths)
 %
 %
 % =========================================================================
-% Copyright (C) 2025 Ruslan Masharipov
+% Copyright (C) 2026 Ruslan Masharipov
 % License: GPL-3.0-or-later
 % Contact: masharipov@ihb.spb.ru
 
@@ -527,12 +527,12 @@ function open_help(~,~)
         '      │  │  ├─ *T1*.nii  <--------------------------------- [Apply text filter] (2)'
         '      │  │  └─ *T1*.nii derivatives (tissue seg., bias-corrected T1, etc.)'
         '      │  ├─ func/'
-        '      │  │  ├─ sess-01/'
+        '      │  │  ├─ run-01/'
         '      │  │  │  ├─ Unprocessed functional files (*.nii)'
         '      │  │  │  └─ Preprocessed functional files:'
         '      │  │  │       ◦ smoothed + normalized + realigned (swar*.nii or swr*.nii)'
         '      │  │  │       ◦ unsmoothed + normalized + realigned (war*.nii or wr*.nii)'
-        '      │  │  └─ sess-02/ ...'
+        '      │  │  └─ run-02/ ...'
         '      │  └─ stat/    # first-level models (one folder per GLM)'
         '      │     ├─ GLM-01/'
         '      │     │  ├─ SPM.mat      <----------------------- [Selected SPM.mat file]'
@@ -545,10 +545,10 @@ function open_help(~,~)
         ''
         '   ================ EXAMPLE #2 (BIDS-like folder structure) ================='
         ''
-        '   "project/derivatives/firstlevel-spm" parent folder with STAT subfolders needs'
+        '   "project/derivatives/firstlevel-spm" parent folder with GLM subfolders needs'
         '   to be changed to "project" — parent folder with ANAT subfolders.'
         ''
-        '   project/   <----------------- [Select parent folder (contains sub-*/anat)]  (1)'
+        '   project/   <----------------- [Select parent folder (contains sub-*/ses-*/anat)]  (1)'
         '   ├── sub-01/'
         '   │   ├── ses-01/'
         '   │   │   ├── anat/  <---- [Select the ANAT subfolder for the first subject]  (2)'
@@ -566,7 +566,7 @@ function open_help(~,~)
         '       │   │   │           ◦ unsmoothed + normalized + realigned'
         '       │   │   └── ses-02/ ...'
         '       │   └── sub-02/ ...'
-        '       └── firstlevel-spm/  <-- [Parent folder with ANAT (BY DEFAULT)](Needs to be changed!)'
+        '       └── firstlevel-spm/  <-- [Default GLM parent folder] (Needs to be changed!)'
         '           ├── sub-01/     <--------------------------- [Selected subject folder]'
         '           │   ├── GLM-01/'
         '           │   │   ├── SPM.mat        <------------------ [Selected SPM.mat file]'
@@ -579,7 +579,7 @@ function open_help(~,~)
         ''
         '   ================ EXAMPLE #3 (Other non-BIDS folder structure) ================'
         ''
-        '   "project/firstlevel-spm" parent folder with STAT subfolders needs'
+        '   "project/firstlevel-spm" parent folder with GLM subfolders needs'
         '   to be changed to "project/nifti"  — parent folder with ANAT subfolders.'
         ''
         '   project/'
@@ -597,7 +597,7 @@ function open_help(~,~)
         '   │  │     │     ◦ unsmoothed + normalized + realigned'
         '   │  │     └─ sess-02/ ...'
         '   │  └─ sub-02/ ...'
-        '   └─ firstlevel-spm/  <-- [Parent folder with ANAT subfolders (BY DEFAULT)](Needs to be changed!)'
+        '   └─ firstlevel-spm/  <-- [Default GLM parent folder] (Needs to be changed!)'
         '      ├─ sub-01/   <------------------------------ [Selected subject folder]'
         '      │  ├─ GLM-01/'
         '      │  │  ├─ SPM.mat    <------------------------- [Selected SPM.mat file]'

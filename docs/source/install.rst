@@ -1,20 +1,20 @@
 Installation
 ============
 
-You can install **TMFC_denoise** either:
+You can install TMFC_denoise either:
 
 1. As a **standalone toolbox**, or  
-2. As part of the **TMFC toolbox**
+2. As part of the TMFC toolbox
    (https://github.com/IHB-IBR-department/TMFC_toolbox).
 
 Dependencies
 ------------
 
-Before using **TMFC_denoise**, make sure the following software is installed:
+Before using TMFC_denoise, make sure the following software is installed:
 
-- **MATLAB** R2021b or newer
-- **SPM12** or **SPM25**
-- (Optional) **Parallel Computing Toolbox** – for parallel computations
+- MATLAB R2021b or newer
+- SPM12 or SPM25
+- (Optional) Parallel Computing Toolbox – for parallel computations
 
 Download
 --------
@@ -31,7 +31,7 @@ You can obtain the toolbox from any of the following sources:
 Installation Steps
 ------------------
 
-1. **Download and unzip** the toolbox archive from GitHub or Zenodo.
+1. **Download and unzip** the toolbox archive from GitHub or Zenodo. Make sure SPM12 or SPM25 has been added to the MATLAB path.
 2. In MATLAB, open :menuselection:`Home --> Set Path --> Add with Subfolders`.
 3. Select the ``TMFC_denoise`` folder  
    (or the ``TMFC_toolbox`` folder, if using the integrated version).
@@ -48,10 +48,14 @@ Alternatively, if you installed the full TMFC toolbox::
 
 Then, in the main TMFC GUI, choose :menuselection:`Tools --> Denoise`.
 
+.. important::
+
+   Add either the standalone TMFC_denoise toolbox or the full TMFC toolbox to the MATLAB path, but not both at the same time. Remove older versions from the MATLAB path before installing a new version.
+
 Command-Line Usage
 ------------------
 
-The **TMFC_denoise** toolbox can also be executed without using the GUI::
+The TMFC_denoise toolbox can also be executed without using the GUI::
 
 
     output_paths = TMFC_denoise(SPM_paths,subject_paths,options)
@@ -60,8 +64,13 @@ The **TMFC_denoise** toolbox can also be executed without using the GUI::
 
     output_paths = TMFC_denoise(SPM_paths,subject_paths,options,anat_paths,func_paths,display_FD,estimate_GLMs,clear_all)
 
+    output_paths = TMFC_denoise(SPM_paths,subject_paths,options,anat_paths,func_paths,display_FD,estimate_GLMs,clear_all,seg_paths)
 
-For command-line examples, see the ``examples`` folder in the GitHub repository:
-`examples <https://github.com/IHB-IBR-department/TMFC_denoise/tree/main/examples>`_ folder of the TMFC_denoise GitHub repository
+For command-line examples, see the
+`examples <https://github.com/IHB-IBR-department/TMFC_denoise/tree/main/examples>`_
+folder of the TMFC_denoise GitHub repository.
 
-
+For non-interactive execution, including execution on computing servers,
+set ``options.headless = 1`` and provide all required input arguments.
+Interactive GUI operations are also disabled when MATLAB is running
+without the Desktop environment.

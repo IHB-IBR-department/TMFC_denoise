@@ -1,0 +1,14 @@
+.bd-sidebar-primary,.bd-sidebar-secondary,.sidebar-primary-items__start,.sidebar-secondary-items {scrollbar-width:thin;scrollbar-color:#8799a980 transparent}
+.bd-sidebar-primary,.bd-sidebar-secondary {overflow-y:auto!important;overflow-x:hidden}
+.bd-sidebar-primary::-webkit-scrollbar,.bd-sidebar-secondary::-webkit-scrollbar {width:6px}
+.bd-sidebar-primary::-webkit-scrollbar-thumb,.bd-sidebar-secondary::-webkit-scrollbar-thumb {background:#8799a980;border-radius:10px}
+.bd-sidebar-primary a,.bd-sidebar-secondary a {overflow-wrap:anywhere;white-space:normal}
+a.navbar-brand.logo {display:flex;flex-direction:row;gap:9px;align-items:center;justify-content:flex-start;text-decoration:none}
+a.navbar-brand.logo img.logo__image {height:42px!important;width:42px!important;max-height:none!important;background:white;border-radius:9px;padding:2px}
+a.navbar-brand.logo .logo__title {font-size:1.14rem;line-height:1.25;font-weight:600;margin:0;white-space:nowrap}
+html[data-theme] {--pst-color-primary:var(--tm-link);--pst-color-secondary:var(--tm-rust)}
+.bd-article-container .bd-article table td {overflow-wrap:anywhere}
+/* PyData reserves a negative margin for a footer even on local builds. */
+.bd-sidebar-primary>#rtd-footer-container:empty {margin:0!important}
+html[data-theme="dark"] .tm-home .tm-card img {background:transparent!important;filter:none!important}
+html[data-theme="dark"] .tm-home img.tm-logo,html[data-theme="dark"] .tm-projects img {filter:none!important;background:white!important}
