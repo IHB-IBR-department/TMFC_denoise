@@ -1,14 +1,21 @@
-# TMFC_denoise
+<p align="center">
+  <img src="illustrations/TMFC_denoise_logo.svg" width="450" alt="TMFC denoise">
+</p>
+
 ![GitHub License](https://img.shields.io/github/license/Masharipov/TMFC_denoise)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17176264.svg)](https://doi.org/10.5281/zenodo.17176264)
 
-**TMFC_denoise** is a MATLAB toolbox for SPM12/SPM25 that performs GLM-based denoising (**noise regression**).
+**TMFC denoise** is a MATLAB toolbox for SPM12/SPM25 that performs GLM-based denoising and quality control of task fMRI data in MNI and individual (native) space.
 
 This toolbox allows you to **add noise regressors** to the original general linear model (GLM), calculate **framewise displacement (FD)**, Derivative of root mean square VARiance over voxelS **(DVARS)**, and **FD-DVARS correlation** before and after denoising. 
 
-The updated GLMs can be used for **task-activation analysis** or **task-modulated functional connectivity (TMFC) analysis**.
+The updated GLMs can be used for **task-activation analysis**, **single-trial estimation**, and **task-modulated functional connectivity (TMFC) analysis**.
 
-For detailed documentation, please see: https://tmfc-denoise.readthedocs.io
+## Documentation
+
+- [Online documentation](https://tmfc-denoise.readthedocs.io/)
+- [PDF user manual](TMFC_denoise_manual.pdf)
+- [Usage examples](examples)
 
 For examples of how to use TMFC_denoise via the command line, please see the [examples folder](examples).
 
